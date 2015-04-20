@@ -44,5 +44,51 @@ char *convertToTitle(int n) {
 }
 ```
 
-## **JAVA**
+------
 
+## **JAVA**
+方法一：
+```
+public class Solution {
+    public String convertToTitle(int n) {
+        String result="";
+        String map = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        n--;
+        while(!(n<0))
+        {
+            result = map.charAt(n%26) + result;
+            n = n/26 -1;
+        }
+        return result;
+    }
+}
+```
+方法二：
+```
+public class Solution {
+public static String convertToTitle(int n) {
+  int fac=26;String s="";
+    while(n>0){
+        n--;
+        s=(char)(n%26+'A')+s;
+        n/=fac;
+    }
+    return s;
+} 
+```
+
+------
+
+## **Python**
+
+```
+class Solution:
+    # @param n, an integer
+    # @return a string
+    def convertToTitle(s, n):
+        s = ''
+        while(n):
+            s = chr(((n-1)%26) + ord('A')) + s
+            n = (n - 1)/26
+        return s
+```
